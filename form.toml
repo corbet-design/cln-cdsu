@@ -1,0 +1,757 @@
+# What can be decided for interface styles. The layout is described in cds/docs/LAYOUT.md.
+contract = 1
+category = "ui"
+shape = "fields"
+about = "How an interface looks and behaves: essence, frame, controls, interaction, feedback, adaptiveness."
+
+[[group]]
+id = "essence"
+about = "The interface's character, unmistakable signature, and hard boundaries. Filling this group alone gives a usable entry."
+
+[[group]]
+id = "frame"
+about = "The structural traits noticed in the first glance: visual base, navigation shell, secondary views, content grouping, density, signifiers, and input model."
+
+[[group]]
+id = "controls"
+about = "How buttons, inputs, and forms label actions, reveal secondary controls, validate, and guard destructive steps."
+
+[[group]]
+id = "interaction"
+about = "Keyboard shortcut schemes, binding hints, and focus visibility."
+
+[[group]]
+id = "feedback"
+about = "How loading, notifications, empty states, error recovery, and motion behave."
+
+[[group]]
+id = "adaptiveness"
+about = "Polarity switching, narrow-screen layout shifts, minimum pointer target size, and reduced-motion fallback."
+
+# --- essence ---
+
+[[field]]
+id = "character"
+group = "essence"
+about = "Ordered adjectives capturing the interface's temperament and feel, strongest first (for example dense, crisp, tactile, calm)."
+type = "list"
+identity = true
+check = "model"
+source = ["nng-aesthetic", "anthropic-frontend", "lovable-prompting"]
+
+[[field]]
+id = "signature"
+group = "essence"
+about = "The one structural or behavioural trait by which a person would recognise this interface among a hundred."
+type = "text"
+identity = true
+check = "model"
+source = ["nng-flat", "ux-jakob"]
+
+[[field]]
+id = "never"
+group = "essence"
+about = "Patterns, appearances, or interactions this interface must never use."
+type = "list"
+identity = true
+check = "model"
+source = ["nng-heuristics", "ux-jakob", "anthropic-frontend", "openai-frontend", "lovable-prompting"]
+
+# --- frame ---
+
+[[field]]
+id = "look"
+group = "frame"
+about = "Look entry (cdsl) supplying colour roles, contrast ratios, typography, spacing scale, corners, borders, and surface elevation."
+type = "ref"
+category = "look"
+identity = true
+check = "model"
+source = ["dtcg", "frost-subthemes", "v0-design-systems", "shadcn-registry"]
+
+[[field]]
+id = "navigation"
+group = "frame"
+about = "Primary spatial shell for moving between views or panes, establishing the first-glance structure."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["gnome-nav-guide", "gnome-sidebars", "gnome-tabs", "gnome-browsing", "primer-nav", "nng-common-region", "ratatui-layout", "textual-layout", "textual-palette"]
+values = [
+  { id = "none", about = "single-view tool with no top-level navigation" },
+  { id = "top-bar", about = "horizontal header bar or tabs across the top" },
+  { id = "bottom-tabs", about = "bottom bar of primary view tabs, common on touch screens" },
+  { id = "sidebar", about = "vertical navigation rail or tree beside the main view" },
+  { id = "split-panes", about = "multi-pane tiled workspace visible at once" },
+  { id = "breadcrumbs", about = "hierarchical drill-down with parent trail" },
+  { id = "command-first", about = "search or command-palette driven switching" },
+]
+
+[[field]]
+id = "secondary-views"
+group = "frame"
+about = "Where detail views, inspectors, and secondary tasks appear relative to the main view."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["gnome-nav-guide", "gnome-utility-panes", "gnome-dialogs", "gnome-adaptive", "radix-dialog", "shadcn-components", "textual-screens"]
+values = [
+  { id = "inline", about = "expands or opens in place inside the main view" },
+  { id = "split-pane", about = "opens in an adjacent side-by-side pane" },
+  { id = "side-sheet", about = "slides or overlays from the side edge as a drawer or utility pane" },
+  { id = "bottom-sheet", about = "slides up from the bottom edge, common on touch screens and narrow viewports" },
+  { id = "popover", about = "anchored floating overlay beside the triggering control" },
+  { id = "modal", about = "opens in a foreground dialog layer above the main view" },
+  { id = "full-view", about = "replaces the current view or pushes onto a view stack" },
+]
+
+[[field]]
+id = "grouping"
+group = "frame"
+about = "How sections and repeated items are grouped structurally (distinct from cdsl elevation, which sets how any raised surface lifts)."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["openai-frontend", "anthropic-frontend", "v0-prompting", "nng-common-region"]
+values = [
+  { id = "cards", about = "repeated items or groups enclosed in individual card containers" },
+  { id = "bands", about = "full-width horizontal sections with unframed inner content" },
+  { id = "dividers", about = "flat sections or rows separated by hairline rules without card boxes" },
+  { id = "panes", about = "tiled edge-to-edge workspace panels, common in editors and terminal UIs" },
+  { id = "whitespace", about = "grouping by proximity and empty space without borders or boxes" },
+]
+
+[[field]]
+id = "density"
+group = "frame"
+about = "How tightly controls, rows, and whitespace are packed (also called condensed, normal, spacious)."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["primer-datatable", "fluent-layout", "openai-frontend"]
+values = [
+  { id = "compact", about = "tight padding and high data visibility for scanning" },
+  { id = "comfortable", about = "balanced whitespace for mixed reading and action" },
+  { id = "spacious", about = "wide padding and separation between groups for complex content" },
+]
+
+[[field]]
+id = "signifiers"
+group = "frame"
+about = "How strongly interactive controls distinguish themselves from static text and surfaces."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["nng-flat", "nng-clickable"]
+values = [
+  { id = "explicit", about = "framed buttons, visible borders, fills, or underlines on interactive elements" },
+  { id = "subtle", about = "flat or ghost controls relying on placement, icons, or ink colour" },
+  { id = "contextual", about = "minimal at rest, revealing button fills or borders on hover or focus" },
+]
+
+[[field]]
+id = "input-mode"
+group = "frame"
+about = "Primary input model the interface is built around."
+type = "choice"
+open = true
+identity = true
+check = "person"
+source = ["aria-kbd", "gnome-kbd", "gnome-pointer", "ux-jakob", "v0-prompting"]
+values = [
+  { id = "pointer-and-keyboard", about = "full parity for mouse, trackpad, and keyboard" },
+  { id = "keyboard-first", about = "designed for keyboard speed while keeping pointer support" },
+  { id = "keyboard-only", about = "operated exclusively via keyboard with no pointer required" },
+  { id = "touch-first", about = "direct tap and swipe interaction without hover reliance" },
+  { id = "touch-only", about = "operated exclusively by touch without keyboard or mouse" },
+]
+
+# --- controls ---
+
+[[field]]
+id = "control-labels"
+group = "controls"
+about = "How buttons and navigation items label their actions."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["gnome-buttons", "gnome-tabs", "openai-frontend"]
+values = [
+  { id = "text-only", about = "text labels without icons" },
+  { id = "icon-and-text", about = "icon paired with a visible text label" },
+  { id = "icon-only", about = "icons without visible text labels" },
+  { id = "mixed", about = "text-only, icon-and-text, or icon-only depending on control role" },
+]
+
+[[field]]
+id = "field-labels"
+group = "controls"
+about = "Where form inputs place their descriptive label."
+type = "choice"
+identity = false
+check = "model"
+source = ["primer-forms", "shadcn-components"]
+values = [
+  { id = "above", about = "visible label positioned directly above the input" },
+  { id = "inline", about = "label beside the input in a horizontal row" },
+  { id = "floating", about = "label inside the empty field that moves above on focus or input" },
+  { id = "placeholder", about = "hint text inside the field itself without a separate visible label" },
+]
+
+[[field]]
+id = "action-reveal"
+group = "controls"
+about = "When secondary item actions appear on rows, cards, or list items."
+type = "choice"
+open = true
+identity = false
+check = "person"
+source = ["gnome-pointer", "wcag-hover-focus"]
+values = [
+  { id = "always-visible", about = "actions stay visible on every item" },
+  { id = "on-hover-or-focus", about = "actions appear when hovered or focused" },
+  { id = "on-select", about = "actions appear in a bar or toolbar when an item or row is selected" },
+  { id = "swipe", about = "actions reveal on a horizontal swipe gesture, common on touch screens" },
+  { id = "behind-menu", about = "secondary actions live inside an overflow or context menu" },
+]
+
+[[field]]
+id = "validation-timing"
+group = "controls"
+about = "When form field validation feedback is shown."
+type = "choice"
+open = true
+identity = false
+check = "person"
+source = ["primer-forms", "nng-heuristics"]
+values = [
+  { id = "on-submit", about = "errors checked and shown only on form submission" },
+  { id = "on-blur", about = "errors checked when focus leaves a field" },
+  { id = "after-first-error", about = "validates on submit or blur first, then switches to live feedback while correcting" },
+  { id = "live", about = "errors and readiness checked as the user edits" },
+]
+
+[[field]]
+id = "destructive-guard"
+group = "controls"
+about = "How irreversible or destructive actions protect against mistakes."
+type = "choice"
+open = true
+identity = false
+check = "person"
+source = ["gnome-dialogs", "gnome-toasts", "nng-heuristics"]
+values = [
+  { id = "confirm-dialog", about = "modal confirmation dialog before acting" },
+  { id = "type-to-confirm", about = "user must type a name or phrase to enable confirmation" },
+  { id = "undo-toast", about = "runs immediately with a prominent undo option" },
+  { id = "hold-to-confirm", about = "sustained press or two-step inline confirmation" },
+  { id = "none", about = "executes immediately without a guard" },
+]
+
+# --- interaction ---
+
+[[field]]
+id = "shortcuts"
+group = "interaction"
+about = "Keyboard shortcut schemes supported beyond basic Tab, Enter, and Escape; empty list means standard navigation keys only."
+type = "choices"
+open = true
+identity = false
+check = "person"
+source = ["aria-kbd", "gnome-kbd", "textual-input", "textual-palette"]
+values = [
+  { id = "modifier", about = "modifier key chords such as Ctrl, Alt, or Cmd combinations" },
+  { id = "single-key", about = "unmodified letter or symbol keys active outside text inputs" },
+  { id = "command-palette", about = "searchable action palette opened by a dedicated chord" },
+]
+
+[[field]]
+id = "shortcut-hints"
+group = "interaction"
+about = "Where active keybindings or mnemonics are shown on screen; empty list means hidden until help is opened."
+type = "choices"
+open = true
+identity = false
+check = "model"
+source = ["gnome-kbd", "textual-footer", "shadcn-components"]
+values = [
+  { id = "inline", about = "keycaps shown inside menus, buttons, or tooltips" },
+  { id = "mnemonic", about = "underlined or bracketed access keys inside control labels" },
+  { id = "persistent-bar", about = "dedicated footer or header bar showing context bindings" },
+]
+
+[[field]]
+id = "focus-indicator"
+group = "interaction"
+about = "How the element with keyboard focus is visually marked."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["wcag-focus", "wcag-focus-obscured", "aria-kbd"]
+values = [
+  { id = "outline-ring", about = "outer ring or outline around the focused control (also called focus ring)" },
+  { id = "border-highlight", about = "active container or cell border changes colour or weight" },
+  { id = "background-fill", about = "distinct background fill behind the focused item" },
+  { id = "underline", about = "bottom bar or underline highlight" },
+]
+
+# --- feedback ---
+
+[[field]]
+id = "loading-feedback"
+group = "feedback"
+about = "How noticeable waits or background work are shown to the user."
+type = "choices"
+open = true
+identity = false
+check = "model"
+source = ["ux-doherty", "nng-heuristics", "gnome-progress", "gnome-spinners", "shadcn-components"]
+values = [
+  { id = "skeleton", about = "layout-shaped placeholder blocks" },
+  { id = "spinner", about = "indeterminate spinner or throbber" },
+  { id = "progress-bar", about = "determinate bar showing percentage or steps" },
+  { id = "inline-status", about = "status text or indicator inside a header or status bar" },
+]
+
+[[field]]
+id = "notifications"
+group = "feedback"
+about = "Where transient event notices and ongoing status alerts appear."
+type = "choices"
+open = true
+identity = false
+check = "model"
+source = ["gnome-toasts", "gnome-banners", "shadcn-components"]
+values = [
+  { id = "toast", about = "brief floating notice for transient events, dismissible or timed" },
+  { id = "banner", about = "persistent strip across the top of a view for ongoing states" },
+  { id = "inline", about = "message placed beside the triggering control" },
+  { id = "status-line", about = "dedicated status row, common in terminal and editor UIs" },
+]
+
+[[field]]
+id = "empty-state"
+group = "feedback"
+about = "How an unpopulated view or empty list presents itself."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["gnome-placeholders", "primer-empty", "shadcn-components"]
+values = [
+  { id = "illustrated-guide", about = "graphic, short explanation, and primary action" },
+  { id = "symbolic-action", about = "simple icon, one line of copy, and action control" },
+  { id = "quiet-text", about = "single-line text message with no graphic" },
+]
+
+[[field]]
+id = "error-recovery"
+group = "feedback"
+about = "Where failures are surfaced so the user can diagnose and recover."
+type = "choices"
+open = true
+identity = false
+check = "model"
+source = ["nng-heuristics", "primer-forms", "gnome-dialogs"]
+values = [
+  { id = "inline", about = "failure notice and recovery action beside the failing item" },
+  { id = "summary-banner", about = "top-of-view summary linking to each invalid or failing part" },
+  { id = "dialog", about = "modal error alert with explanation and retry or dismiss" },
+  { id = "status-line", about = "dedicated status bar or bottom row error indicator" },
+]
+
+[[field]]
+id = "motion"
+group = "feedback"
+about = "Motion entry (cdsm) supplying transition duration, easing, and reveal style."
+type = "ref"
+category = "motion"
+identity = false
+check = "model"
+source = ["dtcg"]
+
+# --- adaptiveness ---
+
+[[field]]
+id = "appearance"
+group = "adaptiveness"
+about = "Runtime light/dark polarity switching policy relative to the referenced look's polarity (also called color-scheme or theme-mode)."
+type = "choice"
+identity = false
+check = "person"
+source = ["gnome-styling", "css-color-adjust"]
+values = [
+  { id = "fixed", about = "keeps the referenced look's polarity without runtime switching" },
+  { id = "system", about = "switches between light and dark sublevels of the look to match OS or terminal preference" },
+  { id = "user-toggle", about = "follows system or look default with an in-app polarity switch" },
+]
+
+[[field]]
+id = "narrow-layout"
+group = "adaptiveness"
+about = "How multi-column or sidebar layouts adapt when viewport width shrinks."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["wcag-reflow", "primer-layout", "fluent-layout", "gnome-adaptive"]
+values = [
+  { id = "drawer-and-stack", about = "sidebar collapses into a drawer and columns stack vertically" },
+  { id = "drill-down", about = "split view turns into a push-and-pop stack with back navigation" },
+  { id = "bottom-nav", about = "side navigation moves to a bottom bar" },
+  { id = "hide-secondary", about = "secondary panes collapse behind a toggle" },
+  { id = "scroll", about = "preserves layout geometry with horizontal or vertical scrolling" },
+  { id = "fixed", about = "requires a minimum width and does not reflow" },
+]
+
+[[field]]
+id = "target-size"
+group = "adaptiveness"
+about = "Minimum interactive pointer target width and height in CSS or logical pixels; 0 for keyboard-only cell grids."
+type = "number"
+unit = "px"
+min = 0
+identity = false
+check = "code"
+source = ["wcag-target", "gnome-pointer"]
+
+[[field]]
+id = "reduced-motion"
+group = "adaptiveness"
+about = "How UI transitions behave when the user requests reduced motion (prefers-reduced-motion)."
+type = "choice"
+identity = false
+check = "person"
+source = ["wcag-motion"]
+values = [
+  { id = "none", about = "disables animations and transitions completely" },
+  { id = "opacity-only", about = "replaces movement and zoom with brief fades or instant switches" },
+  { id = "essential-only", about = "keeps only functional state or progress indicators" },
+]
+
+# --- sources ---
+
+[[source]]
+id = "dtcg"
+title = "Design Tokens Format Module 2025.10"
+url = "https://www.designtokens.org/TR/2025.10/format/"
+about = "standard token types for visual looks (color, dimension, font, border, shadow) and motion durations"
+
+[[source]]
+id = "css-color-adjust"
+title = "CSS Color Adjustment Module Level 1"
+url = "https://www.w3.org/TR/css-color-adjust-1/"
+about = "color-scheme runtime light/dark switching"
+
+[[source]]
+id = "wcag-reflow"
+title = "Understanding SC 1.4.10: Reflow"
+url = "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+about = "reflowing content at 320 CSS pixels without two-dimensional scrolling"
+
+[[source]]
+id = "wcag-hover-focus"
+title = "Understanding SC 1.4.13: Content on Hover or Focus"
+url = "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html"
+about = "predictable, dismissible, hoverable, and persistent reveal on hover or focus"
+
+[[source]]
+id = "wcag-target"
+title = "Understanding SC 2.5.8: Target Size (Minimum)"
+url = "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+about = "24 by 24 CSS pixel minimum pointer target size"
+
+[[source]]
+id = "wcag-focus"
+title = "Understanding SC 2.4.13: Focus Appearance"
+url = "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html"
+about = "visible focus indicator perimeter and 3:1 contrast"
+
+[[source]]
+id = "wcag-focus-obscured"
+title = "Understanding SC 2.4.11: Focus Not Obscured (Minimum)"
+url = "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html"
+about = "keeping the keyboard-focused item visible above overlays and headers"
+
+[[source]]
+id = "wcag-motion"
+title = "Understanding SC 2.3.3: Animation from Interactions"
+url = "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+about = "supporting reduced-motion user preferences"
+
+[[source]]
+id = "aria-kbd"
+title = "WAI-ARIA Authoring Practices Guide: Developing a Keyboard Interface"
+url = "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/"
+about = "keyboard navigation, focus vs selection, and shortcut scoping"
+
+[[source]]
+id = "nng-heuristics"
+title = "10 Usability Heuristics for User Interface Design"
+url = "https://www.nngroup.com/articles/ten-usability-heuristics/"
+about = "visibility of system status, error prevention, user control, and error recovery"
+
+[[source]]
+id = "nng-flat"
+title = "Flat UI Elements Attract Less Attention and Cause Uncertainty"
+url = "https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/"
+about = "eyetracking evidence that strong vs weak clickability signifiers govern gaze and certainty"
+
+[[source]]
+id = "nng-clickable"
+title = "Beyond Blue Links: Making Clickable Elements Recognizable"
+url = "https://www.nngroup.com/articles/clickable-elements/"
+about = "distinguishing interactive controls from static content through visual signifiers"
+
+[[source]]
+id = "nng-aesthetic"
+title = "The Aesthetic-Usability Effect"
+url = "https://www.nngroup.com/articles/aesthetic-usability-effect/"
+about = "how overall visual impression shapes perceived usability and tolerance"
+
+[[source]]
+id = "nng-common-region"
+title = "The Principle of Common Region: Containers Create Groupings"
+url = "https://www.nngroup.com/articles/common-region/"
+about = "how visible boundaries and containers establish structural grouping at a glance"
+
+[[source]]
+id = "ux-doherty"
+title = "Doherty Threshold — Laws of UX"
+url = "https://lawsofux.com/doherty-threshold/"
+about = "keeping interaction response under 400 ms or bridging waits with loading feedback"
+
+[[source]]
+id = "ux-jakob"
+title = "Jakob's Law — Laws of UX"
+url = "https://lawsofux.com/jakobs-law/"
+about = "matching users' transferred mental models from familiar interfaces"
+
+[[source]]
+id = "frost-subthemes"
+title = "The Many Faces of Themeable Design Systems"
+url = "https://bradfrost.com/blog/post/the-many-faces-of-themeable-design-systems/"
+about = "three-tier visual design tokens separated from a shared core component library"
+
+[[source]]
+id = "gnome-adaptive"
+title = "GNOME HIG: Scaling & Adaptiveness"
+url = "https://developer.gnome.org/hig/guidelines/adaptive.html"
+about = "adaptive layouts scaling from narrow phone or split windows to large screens"
+
+[[source]]
+id = "gnome-nav-guide"
+title = "GNOME HIG: Navigation"
+url = "https://developer.gnome.org/hig/guidelines/navigation.html"
+about = "in-place views versus secondary windows, and flat versus hierarchical navigation"
+
+[[source]]
+id = "gnome-sidebars"
+title = "GNOME HIG: Sidebars"
+url = "https://developer.gnome.org/hig/patterns/nav/sidebars.html"
+about = "sidebar navigation for larger or dynamic sets of views"
+
+[[source]]
+id = "gnome-tabs"
+title = "GNOME HIG: Tabs"
+url = "https://developer.gnome.org/hig/patterns/nav/tabs.html"
+about = "tabbed views and icon/label usage"
+
+[[source]]
+id = "gnome-browsing"
+title = "GNOME HIG: Browsing"
+url = "https://developer.gnome.org/hig/patterns/nav/browsing.html"
+about = "drill-down browsing with back navigation"
+
+[[source]]
+id = "gnome-utility-panes"
+title = "GNOME HIG: Utility Panes"
+url = "https://developer.gnome.org/hig/patterns/containers/utility-panes.html"
+about = "side utility panes alongside a main view"
+
+[[source]]
+id = "gnome-buttons"
+title = "GNOME HIG: Buttons"
+url = "https://developer.gnome.org/hig/patterns/controls/buttons.html"
+about = "icon versus label choices on buttons and disabled sensitivity"
+
+[[source]]
+id = "gnome-toasts"
+title = "GNOME HIG: Toasts"
+url = "https://developer.gnome.org/hig/patterns/feedback/toasts.html"
+about = "transient in-app event notices and undo actions"
+
+[[source]]
+id = "gnome-banners"
+title = "GNOME HIG: Banners"
+url = "https://developer.gnome.org/hig/patterns/feedback/banners.html"
+about = "persistent top-of-view banners for ongoing states"
+
+[[source]]
+id = "gnome-dialogs"
+title = "GNOME HIG: Dialogs"
+url = "https://developer.gnome.org/hig/patterns/feedback/dialogs.html"
+about = "alert, confirmation, and action dialogs"
+
+[[source]]
+id = "gnome-progress"
+title = "GNOME HIG: Progress Bars"
+url = "https://developer.gnome.org/hig/patterns/feedback/progress-bars.html"
+about = "determinate progress bars for longer operations"
+
+[[source]]
+id = "gnome-spinners"
+title = "GNOME HIG: Spinners"
+url = "https://developer.gnome.org/hig/patterns/feedback/spinners.html"
+about = "indeterminate spinners for shorter waits"
+
+[[source]]
+id = "gnome-placeholders"
+title = "GNOME HIG: Placeholder Pages"
+url = "https://developer.gnome.org/hig/patterns/feedback/placeholders.html"
+about = "illustration vs symbolic empty-state placeholders"
+
+[[source]]
+id = "gnome-kbd"
+title = "GNOME HIG: Keyboard"
+url = "https://developer.gnome.org/hig/guidelines/keyboard.html"
+about = "keyboard-only parity, mnemonics, and shortcut conventions"
+
+[[source]]
+id = "gnome-pointer"
+title = "GNOME HIG: Pointer & Touch"
+url = "https://developer.gnome.org/hig/guidelines/pointer-touch.html"
+about = "pointer, touch, and secondary interaction boundaries"
+
+[[source]]
+id = "gnome-styling"
+title = "GNOME HIG: UI Styling"
+url = "https://developer.gnome.org/hig/guidelines/ui-styling.html"
+about = "light and dark interface polarity"
+
+[[source]]
+id = "primer-layout"
+title = "Primer: Layout"
+url = "https://primer.style/product/getting-started/foundations/layout/"
+about = "viewport ranges, breakpoints, padding, and responsive multi-column collapse"
+
+[[source]]
+id = "primer-datatable"
+title = "Primer: DataTable"
+url = "https://primer.style/product/components/data-table/"
+about = "condensed, normal, and spacious table cell density"
+
+[[source]]
+id = "primer-forms"
+title = "Primer: Forms"
+url = "https://primer.style/product/ui-patterns/forms/"
+about = "visible labels vs placeholders, required indicators, and validation"
+
+[[source]]
+id = "primer-empty"
+title = "Primer: Empty states"
+url = "https://primer.style/product/ui-patterns/empty-states/"
+about = "empty-state structure with graphic, copy, and primary action"
+
+[[source]]
+id = "primer-nav"
+title = "Primer: Navigation"
+url = "https://primer.style/product/ui-patterns/navigation/"
+about = "orientation and navigation clarity"
+
+[[source]]
+id = "fluent-layout"
+title = "Fluent 2: Layout"
+url = "https://fluent2.microsoft.design/layout"
+about = "spacing proximity, roomy visual rhythm, and responsive reposition"
+
+[[source]]
+id = "radix-dialog"
+title = "Radix Primitives: Dialog"
+url = "https://www.radix-ui.com/primitives/docs/components/dialog"
+about = "modal and non-modal dialogs, focus management, and dismissal"
+
+[[source]]
+id = "ratatui-layout"
+title = "Ratatui: Layout"
+url = "https://ratatui.rs/concepts/layout/"
+about = "terminal split-pane constraints and flex layout"
+
+[[source]]
+id = "textual-layout"
+title = "Textual: Layout"
+url = "https://textual.textualize.io/guide/layout/"
+about = "terminal grid, docking, and layered views"
+
+[[source]]
+id = "textual-palette"
+title = "Textual: Command Palette"
+url = "https://textual.textualize.io/guide/command_palette/"
+about = "searchable command palette invoked by keyboard shortcut"
+
+[[source]]
+id = "textual-input"
+title = "Textual: Input"
+url = "https://textual.textualize.io/guide/input/"
+about = "terminal key events and focusable widgets"
+
+[[source]]
+id = "textual-footer"
+title = "Textual: Footer"
+url = "https://textual.textualize.io/widgets/footer/"
+about = "docked footer bar displaying active keybindings"
+
+[[source]]
+id = "textual-screens"
+title = "Textual: Screens"
+url = "https://textual.textualize.io/guide/screens/"
+about = "screen stack push, pop, and switch navigation"
+
+[[source]]
+id = "anthropic-frontend"
+title = "Anthropic: Frontend Design Skill"
+url = "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md"
+about = "aesthetic direction, avoiding generic defaults, two-pass planning, and actionable copy"
+
+[[source]]
+id = "openai-frontend"
+title = "OpenAI API: Frontend prompt instructions"
+url = "https://developers.openai.com/api/docs/guides/frontend-prompt.md"
+about = "domain-appropriate density, control-type selection, card discipline, and layout stability"
+
+[[source]]
+id = "v0-prompting"
+title = "Vercel: How to prompt v0"
+url = "https://vercel.com/blog/how-to-prompt-v0"
+about = "specifying product surface, context of use, device/input expectations, and constraints"
+
+[[source]]
+id = "v0-design-systems"
+title = "v0 Docs: Design Systems 2.0"
+url = "https://v0.app/docs/design-systems-2.md"
+about = "adapter instructions linking real tokens, components, and conventions"
+
+[[source]]
+id = "lovable-prompting"
+title = "Lovable: Prompting best practices"
+url = "https://docs.lovable.dev/prompting/prompting-one"
+about = "declaring visual direction early, atomic UI vocabulary, real content, and explicit guardrails"
+
+[[source]]
+id = "shadcn-registry"
+title = "shadcn/ui: Registry Item Schema"
+url = "https://ui.shadcn.com/schema/registry-item.json"
+about = "open JSON schema for UI package metadata, cssVars, iconLibrary, and font token references"
+
+[[source]]
+id = "shadcn-components"
+title = "shadcn/ui: Components"
+url = "https://ui.shadcn.com/docs/components"
+about = "component catalog naming Sheet, Drawer, Popover, Empty, Field, Kbd, Skeleton, Spinner, Progress, and Toast"
