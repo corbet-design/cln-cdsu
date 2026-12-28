@@ -22,7 +22,7 @@ about = "Keyboard shortcut schemes, binding hints, and focus visibility."
 
 [[group]]
 id = "feedback"
-about = "How loading, notifications, empty states, error recovery, and motion behave."
+about = "How loading, notifications, status cues, empty states, error recovery, and motion behave."
 
 [[group]]
 id = "adaptiveness"
@@ -149,7 +149,7 @@ identity = true
 check = "model"
 source = ["nng-flat", "nng-clickable"]
 values = [
-  { id = "explicit", about = "framed buttons, visible borders, fills, or underlines on interactive elements" },
+  { id = "explicit", about = "framed buttons, visible borders, distinct filled surfaces that shift on hover or press, or underlines on interactive elements" },
   { id = "subtle", about = "flat or ghost controls relying on placement, icons, or ink colour" },
   { id = "contextual", about = "minimal at rest, revealing button fills or borders on hover or focus" },
 ]
@@ -250,7 +250,8 @@ values = [
   { id = "confirm-dialog", about = "modal confirmation dialog before acting" },
   { id = "type-to-confirm", about = "user must type a name or phrase to enable confirmation" },
   { id = "undo-toast", about = "runs immediately with a prominent undo option" },
-  { id = "hold-to-confirm", about = "sustained press or two-step inline confirmation" },
+  { id = "hold-to-confirm", about = "sustained press-and-hold until action fires" },
+  { id = "two-step-inline", about = "first press arms the control in place to confirm; second press runs it" },
   { id = "none", about = "executes immediately without a guard" },
 ]
 
@@ -314,7 +315,7 @@ identity = false
 check = "model"
 source = ["ux-doherty", "nng-heuristics", "gnome-progress", "gnome-spinners", "shadcn-components"]
 values = [
-  { id = "skeleton", about = "layout-shaped placeholder blocks" },
+  { id = "skeleton", about = "layout-shaped placeholder blocks matching final bounds to prevent layout jump" },
   { id = "spinner", about = "indeterminate spinner or throbber" },
   { id = "progress-bar", about = "determinate bar showing percentage or steps" },
   { id = "inline-status", about = "status text or indicator inside a header or status bar" },
@@ -368,6 +369,22 @@ values = [
 ]
 
 [[field]]
+id = "status-cues"
+group = "feedback"
+about = "How semantic states (success, warning, error, active, paused) are carried beyond colour alone; colour never signals state by itself."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["wcag-use-of-color"]
+values = [
+  { id = "glyph-and-word", about = "fixed state icon paired with a status word and semantic colour" },
+  { id = "glyph-and-colour", about = "fixed state icon paired with colour when space precludes a label" },
+  { id = "word-and-colour", about = "explicit status label or badge paired with colour" },
+  { id = "shape-and-text", about = "structural marks, borders, or text emphasis without semantic colour (monochrome or terminal)" },
+]
+
+[[field]]
 id = "motion"
 group = "feedback"
 about = "Motion entry (cdsm) supplying transition duration, easing, and reveal style."
@@ -414,7 +431,7 @@ values = [
 [[field]]
 id = "target-size"
 group = "adaptiveness"
-about = "Minimum interactive pointer target width and height in CSS or logical pixels; 0 for keyboard-only cell grids."
+about = "Minimum interactive pointer hit area (including invisible hit-area padding) in CSS or logical pixels: WCAG minimum 24 px, or 0 for keyboard-only cell grids."
 type = "number"
 unit = "px"
 min = 0
@@ -431,7 +448,7 @@ identity = false
 check = "person"
 source = ["wcag-motion"]
 values = [
-  { id = "none", about = "disables animations and transitions completely" },
+  { id = "none", about = "disables animations and transitions completely (0 s transitions with no delay)" },
   { id = "opacity-only", about = "replaces movement and zoom with brief fades or instant switches" },
   { id = "essential-only", about = "keeps only functional state or progress indicators" },
 ]
@@ -485,6 +502,12 @@ id = "wcag-motion"
 title = "Understanding SC 2.3.3: Animation from Interactions"
 url = "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
 about = "supporting reduced-motion user preferences"
+
+[[source]]
+id = "wcag-use-of-color"
+title = "Understanding SC 1.4.1: Use of Color"
+url = "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+about = "pairing colour with non-colour carriers (shapes, icons, or text labels) for state"
 
 [[source]]
 id = "aria-kbd"

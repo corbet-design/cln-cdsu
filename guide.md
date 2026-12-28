@@ -1,73 +1,69 @@
 # How to describe interface styles
 
-## What ui decides, and its border
+## What ui decides
 
-`cdsu` describes how an interactive interface is structured and how it behaves on desktop, web, and terminal: its essence, navigation shell, density, clickability signifiers, input model, controls, feedback, and adaptiveness.
+`cdsu` describes interactive UI structure and behaviour across desktop, web, and terminal: essence, frame, controls, interaction, feedback, and adaptiveness.
 
-Neighbours hold the rest:
-- `cdsb` (brand) holds core marks, colours, and typefaces; `cdsl` (looks) assigns semantic roles (`ground`, `surface`, `ink`, `contrast-min`, spacing, corners, and how `elevation` lifts surfaces) and refers to `brand`. `ui` decides structural `grouping` (cards, bands, dividers, panes, whitespace) and points to a look with `look`.
-- `cdsm` (motion) holds timing, easing, and choreography; `ui` points to it with `motion` and owns the `reduced-motion` accessibility fallback.
-- `cdsp` (pages) holds document, book, and mail layout.
-- `cdsw` (web) holds the existing web designs currently in use (unchanged); new web UI descriptions belong in `cdsu` and its visual neighbours.
-- `cdsj` (journeys) holds multi-step paths across screens; `ui` holds how one screen or workspace operates.
-- `cdst` (tone) holds copy and wording; `cdsg` (graphics) holds icons and diagrams.
-- Which toolkit or framework builds it (GTK, React, Ratatui, Textual) is the generator's choice and never a field.
+Neighbours: `cdsb` (brand marks, core colours, typefaces); `cdsl` (semantic colour, type, spacing, corners, elevation); `cdsm` (timing, easing, choreography — `cdsu` points to it and owns `reduced-motion`); `cdsp` (pages); `cdsw` (live web designs); `cdsj` (journeys); `cdst` (tone); `cdsg` (icons, charts). Toolkit choice is the generator's.
 
-## What people recognise at once
+## Recognising and starting
 
-Before reading a label, a person reads an interface's spatial shell (`navigation`), content `grouping` (cards vs bands vs panes), packing (`density`), look (`look`), and signifier strength (`signifiers`). Two interfaces with identical grids, colours, and density still feel unmistakably different when one relies on `explicit` framed controls and cautious `confirm-dialog` guards while the other uses `subtle` borderless controls, `keyboard-first` shortcuts, and immediate `undo-toast` recovery. Name that defining combination in `essence.signature`.
+At first glance a person reads `navigation`, `grouping`, `density`, `look`, and `signifiers`. Identical grids feel opposite when one pairs `explicit` controls with `confirm-dialog` while another pairs `subtle` controls with `keyboard-first` shortcuts and `undo-toast`. Put that trait in `essence.signature`.
 
-## The five fields to start with
+Fill `essence` (`character`, `signature`, `never`) first, then five `frame` fields: `look`, `navigation`, `density`, `signifiers`, and `input-mode`.
 
-Fill `essence` (`character`, `signature`, `never`) first; that alone gives a usable entry. When adding the `frame` group, these five fix the interface's identity:
-1. `look` — which `cdsl` look supplies colours, type, spacing, corners, and elevation.
-2. `navigation` — `none`, `top-bar`, `bottom-tabs`, `sidebar`, `split-panes`, `breadcrumbs`, or `command-first`.
-3. `density` — `compact`, `comfortable`, or `spacious`.
-4. `signifiers` — `explicit`, `subtle`, or `contextual`.
-5. `input-mode` — `pointer-and-keyboard`, `keyboard-first`, `keyboard-only`, `touch-first`, or `touch-only`.
+Across four prompting guides (Anthropic, OpenAI, v0, Lovable): state direction and density early, name real states and copy (no placeholders), list explicit `never` bounds, plan tokens before code, and inspect rendered views for overlap and jump.
 
-## How to describe one well
+Use `words.md` for keybindings (`j`/`k`, `Esc`), breakpoints, or copy limits. Use `examples/` for visual questions; list fields in `shows`, set `like`, and note what to inspect and ignore.
 
-Use `form.toml` fields for structural and behavioural rules that hold across screens. Across the four cited guides (Anthropic, OpenAI, Vercel v0, and Lovable), three rules agree:
-1. **State visual direction and constraints up front:** leaving palette, density, or container expectations blank pushes models toward generic defaults.
-2. **Name concrete components, states, and real copy:** specify empty, loading, and error behaviour and realistic wording instead of vague genres or placeholder text.
-3. **Give explicit boundaries (`never`):** name specific default tropes or regions not to touch so models do not invent unwanted chrome or alter surrounding layout.
+## Craft rules (with reasons and exceptions)
 
-Anthropic and OpenAI additionally advise **two-pass planning and visual checks**: draft core tokens and layout structure before writing code, then inspect rendered screenshots for overlap and shifting element bounds.
-
-Use `words.md` for what fields cannot hold: exact keybinding grammar (`j`/`k` navigation, `Esc` dismissal), when a dense table turns into cards, or hard rules ("never truncate primary actions").
-
-Use `examples/` for what neither fields nor words capture alone: the exact visual balance of a busy pane, how focus stands out against an active selection, or how a toast and banner stack. Pick one real screenshot or short clip that settles a question. In `example.toml`, list only what it demonstrates in `shows`, set `like = true` or `false`, and write a `note` saying what to inspect and what to ignore (for example: "Look at the active pane border and bottom keybind bar; ignore the sample log lines.").
+- **Avoid nested filled cards (`grouping`, `signifiers`):** Keep containers flat unless `grouping` is `cards` or `panes`, or a control sits inside a sheet; stacked boxes add clutter (`fleet`, `wip`).
+- **Row honesty (`control-labels`, `signifiers`):** Match trailing row marks to their action (navigation vs toggle vs inline value) so users know before pressing.
+- **Adaptive choice prompts (`fleet` starting point):** For up to 8 options, pick shape by content: 2-column image cards (16:10) with inset ring and corner check (clear on pale photos), full-width rows for descriptions or labels over 26 chars, or wrapping chips for short equal labels, plus an optional note. Break for portrait (`9:16`) or square (`1:1`) media, or closed enums without a note.
+- **States beyond colour (`status-cues`):** Pair hues with a fixed icon or word (`wcag-use-of-color`, `wegoplace`). Monochrome or terminal UIs use borders or text emphasis (`shape-and-text`).
+- **Recolour disabled and muted controls (`wegoplace`, `fleet`):** Avoid `opacity < 1` on readable secondary text or disabled primary buttons, which shifts on tinted grounds and leaves solid buttons loud; `wegoplace` recolours all disabled controls, `fleet` recolours solid primary buttons.
+- **Touch density, reach, and fields (`target-size`, `density`, `input-mode`):** Hybrid `pointer-and-keyboard` UIs can pair compact desktop controls (`32 px` / `14 px` in `fleet`) with thumb targets on touch (`44 x 44 px` starting point in `fleet`, `wegoplace`). On compact touch buttons (`28–36 px` in `wegoplace`), expand vertical invisible padding above and below — never sideways into neighbours, and upward only when a row underneath would steal downward taps; leave `44 px` minus control height between wrapped rows (`lexicommons` idea). Break `44 px` for dense pointer tools (`24 px` WCAG minimum) or keyboard-only grids (`0`). Keep touch form fields at least `16 px` (`wegoplace`, `fleet` starting point) to stop WebKit auto-zoom, and turn off autocorrect/autocapitalize on search or domain fields.
+- **Safe areas and DOM order (`narrow-layout`):** Test narrow (`320 px`) and landscape notch screens (`844 x 390`, `47 px` side and `21 px` bottom insets in `wegoplace`) so text clears notches, bars, and floating action buttons. Never reorder controls with flex reverse or CSS `order` (`wegoplace`).
+- **No jumping and non-blocking motion (`loading-feedback`, `motion`, `reduced-motion`):** Draw local data on frame 1; use `skeleton` only for network waits, matching final bounds. Keep busy buttons fixed-width with a centred spinner over the hidden label (`fleet`, `wegoplace`), and use equal-width digits on live counters. Animate `transform` and `opacity` only, routing taps to the target immediately and letting presses finish running moves. Keep `[hidden]` stronger than `display` rules (`de-kat-windmill`, `wegoplace`, `fleet`), and freeze background scroll when a `bottom-sheet` input opens a mobile keyboard (`wegoplace`). Under `reduced-motion = "none"`, start no animations and use `0 s` transition duration and delay — never `0.01 ms`, which queues transitions so layout measurements right after a state change read old bounds (`wegoplace`).
+- **Quiet updates and toast control (`notifications`):** Default to silent updates rather than `"update ready"` banners or raw codes unless opted in; `fleet` saves drafts and reloads when hidden or idle (`4 s` typing, `2 s` pointer). Clear prior hide timers in one toast controller, group bursts, give action/`Undo` toasts longer timeouts (`8 s` vs `5 s` in `wegoplace`), and hold only one-time notices until dismissed.
+- **Safe initial focus (`destructive-guard`):** Land initial focus inside confirmation sheets on a safe control or container, never `Delete`, so a stray `Enter` cannot destroy data (`wegoplace`).
 
 ## Sublevels and shared entries
 
-Sublevels capture screen-type shifts inside one interface while keeping its identity (`essence`, `look`, `navigation`, `grouping`, `density`, `signifiers`, `input-mode`) intact: for example `settings` (`field-labels`, `validation-timing`), `inspector` (`secondary-views`, `action-reveal`), or `empty` (`empty-state`).
+Sublevels capture screen shifts inside one UI: `settings` (`field-labels`, `validation-timing`), `inspector` (`secondary-views`, `action-reveal`), or `empty` (`empty-state`).
 
-Shared entries capture portable modes that combine with any UI (`+ keyboard-only`, `+ touch-kiosk`), overriding fields such as `input-mode`, `shortcuts`, `shortcut-hints`, `target-size`, or `reduced-motion`.
+Shared entries hold portable modes: `+ keyboard-only` (`input-mode`, `shortcuts`, `shortcut-hints`, `target-size = 0`), `+ touch-kiosk` (`input-mode = "touch-only"`, `target-size = 44`), `+ reduced-motion` (`reduced-motion = "none"`), or `+ review-desk` (`navigation = "none"`, `secondary-views = "side-sheet"`, single-key shortcuts, contextual chrome over media, 2-up comparison layout).
+
+## Typical mistakes and how to spot them
+
+| Mistake | How to spot it |
+|---|---|
+| Colour-only state or faded text | Check greyscale / colour-blindness simulation; flag `opacity < 1` on readable secondary text or loud disabled primary buttons. |
+| Stale jump or `[hidden]` leak | Test `prefers-reduced-motion: reduce` for old post-change bounds, toggle `[hidden]` on flex/grid controls, check offline frame 1 for `"null"`/`"undefined"`. |
+| Update noise or destructive `Enter` | Press `Enter` right after opening each confirm sheet; grep copy for raw codes or unasked update banners. |
+| Touch zoom, notch clip, swapped order | Walk `320 px` and `844 x 390` (`47`/`21 px` insets) for `< 16 px` touch fields, floating-button overlap, wrapped-row tap theft, flex-reversed controls. |
 
 ## Mixing
 
-Mixing makes a new entry from two or three existing UIs (`from` records what came from whom). Unlike visual tokens, interaction models cannot be averaged:
-- **Can lie in between:** `target-size` (a number in `px` between the parents), `density` (stepping one tier, e.g. `compact` + `spacious` -> `comfortable`), `reduced-motion` (stepping between `none` and `opacity-only` or `essential-only`), and `choices` lists (`shortcuts`, `shortcut-hints`, `loading-feedback`, `notifications`, `error-recovery`) where compatible mechanisms combine without crowding the same edge. Blend `look` and `motion` inside `cdsl` and `cdsm`, then reference the resulting entries.
-- **Must be taken whole from one:** `navigation`, `secondary-views`, `grouping`, `input-mode`, `signifiers`, `focus-indicator`, `control-labels`, `field-labels`, `action-reveal`, `validation-timing`, `destructive-guard`, `empty-state`, `appearance`, and `narrow-layout`. Averaging a `sidebar` with `split-panes`, or splitting sibling screens between `cards` and `bands`, `explicit` and `contextual` signifiers, `above` and `floating` labels, or `toast` and `confirm-dialog` idioms breaks users' mental models.
-- **What usually goes wrong:** stacking one parent's `top-bar` onto another's `sidebar` and `persistent-bar` until content starves; pairing `touch-first` `input-mode` with `on-hover-or-focus` `action-reveal`; or mixing `confirm-dialog` and `undo-toast` arbitrarily on sibling actions.
-- **How a single adjective moves fields:** asking for **"warmer"** shifts `look` toward a softer `cdsl` look, steps `density` looser (`compact` -> `comfortable`), moves `control-labels` toward `icon-and-text`, moves `empty-state` toward `symbolic-action` or `illustrated-guide`, and prefers `undo-toast` over abrupt guards. Asking for **"denser"** tightens `density` (`compact`), lowers `target-size` toward `24` (or `0` in TUI), favours `split-pane` secondary views, and replaces floating `toast` notices with `inline` or `status-line` feedback.
-- **Rewriting `essence`:** never stitch parent `character` or `signature` lines together. Write a fresh `character` list ordered by what dominates the mix, a single new `signature` naming the trait that unifies it, and a `never` list guarding against the blend's weak spots.
+- **Can lie in between:** `target-size`, `density` (one tier), `reduced-motion`, compatible `choices` lists. Blend `look` and `motion` in `cdsl` and `cdsm`, then reference them.
+- **Take whole from one:** `navigation`, `secondary-views`, `grouping`, `input-mode`, `signifiers`, `focus-indicator`, `control-labels`, `field-labels`, `action-reveal`, `validation-timing`, `destructive-guard`, `status-cues`, `empty-state`, `appearance`, `narrow-layout`.
+- **Traps & shifts:** stacking `top-bar`, `sidebar`, and `persistent-bar` starves content; pairing `touch-first` with `on-hover-or-focus` hides actions. **"Warmer"** softens `look`, loosens `density`, prefers `icon-and-text` and `undo-toast`; **"denser"** sets `compact`, lowers `target-size` toward `24` (`0` terminal), prefers `split-pane` and `status-line`. Rewrite `essence` fresh.
 
 ## Together with others
 
 | Category | Must agree | May contrast on purpose |
 |---|---|---|
-| `cdsl` (looks) | `appearance` (`system`/`user-toggle` needs light and dark look sublevels); `signifiers = "explicit"` needs visible border or fill contrast; `compact` needs tight `space-base` steps | airy `look` typography inside a terse `command-first` shell |
-| `cdsm` (motion) | brisk `move-duration` (<400 ms) for `keyboard-first` or `compact` UIs; `reduced-motion` matches the UI's interaction model | calm layout paired with crisp `cut` or `ease-out` feedback |
-| `cdst` (tone) | short copy for `compact`, `text-only`, or `status-line` UIs; matching recovery style in `error-recovery` | austere workbench UI with slightly warmer empty-state copy |
-| `cdsj` (journeys) | `navigation` (`breadcrumbs`, `top-bar`) and `secondary-views` must support `progress-cue` and `backtracking` | strict `locked` step flow presented inside a spacious, calm UI |
-| `cdsg` (graphics), `cdsb` (brand) | icons stay legible at `target-size` and `density`; `icon-only` needs unmistakable `cdsg` icons | subdued chrome paired with vivid `cdsb` accent on the single primary action |
-| `cdsz` (zound) | short `duration` and `immediate` `attack` support UI responsiveness (`cdsu` carries no `sound` `ref` itself; paired by style or caller) | organic `wood`/`paper` tactile clicks inside a minimal digital shell |
+| `cdsl` | `appearance` (`system`/`user-toggle`) needs light/dark sublevels; `explicit` needs contrast; `compact` needs tight `space-base`; `ink-muted` meets `cdsl` `contrast-min` on selection washes; touch fields stay `>= 16 px` | airy typography in a `command-first` shell |
+| `cdsm` | `move-duration` `< 400 ms` for `keyboard-first` or `compact`; `reduced-motion` fits input; overshoot only on small controls, none on sheets (`fleet`) | calm layout with `cut` or `ease-out` feedback |
+| `cdst` | short copy for `compact`, `text-only`, `status-line`; plain recovery copy | austere workbench with warmer empty copy |
+| `cdsj` | `navigation` (`breadcrumbs`, `top-bar`) and `secondary-views` support `progress-cue` and `backtracking` | `locked` flow in a spacious UI |
+| `cdsg` / `cdsb` | icons legible at `target-size` and `density`; `icon-only` needs clear icons | subdued chrome with vivid `cdsb` accent |
+| `cdsz` | short `duration` and `immediate` `attack` keep UIs snappy | tactile clicks in a minimal shell |
 
 ## Sample (invented)
 
-Invented entry named `sample` to illustrate `entry.toml` only. Never create folders under `entries/` or `shared/`.
+Invented `sample` for `entry.toml` only. Never create folders under `entries/` or `shared/`.
 
 ```toml
 # entries/sample/entry.toml (invented)
@@ -91,6 +87,7 @@ secondary-views = "split-pane"
 grouping = "panes"
 loading-feedback = ["skeleton", "progress-bar"]
 notifications = ["toast", "banner"]
+status-cues = "glyph-and-word"
 destructive-guard = "undo-toast"
 appearance = "user-toggle"
 narrow-layout = "drawer-and-stack"
@@ -100,7 +97,5 @@ reduced-motion = "opacity-only"
 
 ## This form follows ...
 
-This form adopts its vocabulary from open accessibility standards, desktop/web/terminal design systems, and UI prompting practice, departing only to respect category borders:
-
-- **Adopted:** W3C WCAG 2.2 (`target-size`, `focus-indicator`, `action-reveal`, `narrow-layout`, `reduced-motion`), W3C CSS Color Adjustment (`appearance`), WAI-ARIA APG (`shortcuts`, `input-mode`), GNOME HIG (`navigation`, `secondary-views`, `control-labels`, `notifications`, `loading-feedback`, `empty-state`, `destructive-guard`), GitHub Primer (`density`, `field-labels`, `validation-timing`, `error-recovery`, `empty-state`), Fluent 2 (`density`, `narrow-layout`), shadcn/ui Components and Registry Schema (`toast`, `sheet`, `popover`, `empty`, `skeleton`, `spinner`, `progress`, `field`, `kbd` naming; `look` token separation via `cssVars`/`font`), Ratatui and Textual (`split-panes`, `command-palette`, `persistent-bar`), NN/g & Laws of UX (`signifiers`, `grouping`, `loading-feedback`), and UI prompting guides from Anthropic, OpenAI, Vercel v0, and Lovable (`essence` character, signature, `never` guardrails, and `grouping`).
-- **Departures and omissions:** Raw visual and timing tokens from W3C DTCG 2025.10 and shadcn/ui `cssVars`/`font` stay in `cdsl` and `cdsm`, referenced via `look` and `motion`. Declarative screen payloads (Google A2UI v1.0, Thesys OpenUI, Microsoft Adaptive Cards) and screen-topic datasets (Enrico, Design2Code) are not adopted as fields because they classify or serialize *one screen's content tree*, whereas `cdsu` specifies *reusable UI style and behaviour* across screens. Model-specific syntax and length rules belong in model profiles, and toolkit names belong to the generator.
+- **Adopted:** WCAG 2.2 (`status-cues` SC 1.4.1, `target-size`, `focus-indicator`, `action-reveal`, `narrow-layout`, `reduced-motion`), CSS Color Adjustment (`appearance`), WAI-ARIA APG (`shortcuts`, `input-mode`), GNOME HIG (`navigation`, `secondary-views`, `control-labels`, `notifications`, `loading-feedback`, `empty-state`, `destructive-guard`), Primer (`density`, `field-labels`, `validation-timing`, `error-recovery`, `empty-state`), Fluent 2 (`density`, `narrow-layout`), shadcn/ui (`toast`, `sheet`, `popover`, `empty`, `skeleton`, `spinner`, `progress`, `field`, `kbd`; `look` token split), Ratatui and Textual (`split-panes`, `command-palette`, `persistent-bar`), NN/g & Laws of UX (`signifiers`, `grouping`, `loading-feedback`), Anthropic/OpenAI/v0/Lovable prompting guides, and UI craft from Imaginative Prompting (`fleet`, `wip`, `de-kat-windmill`) and NeedWright LLC (`wegoplace`).
+- **Departures:** Visual and timing tokens live in `cdsl` and `cdsm`; screen payloads (A2UI, OpenUI, Adaptive Cards) and datasets (Enrico, Design2Code) are omitted (`cdsu` describes reusable UI behaviour). Model syntax belongs in model profiles; toolkits in the generator.
