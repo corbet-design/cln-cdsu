@@ -20,3 +20,5 @@
 | [shared/](shared/README.md) | descriptions that combine with any entry |
 
 The layout and feedback loop are defined in `cds/docs/CONCEPT.md`, `cds/docs/LAYOUT.md` and `cds/docs/LOOP.md`.
+
+`cds check .` checks this repository; `cds` comes from <https://git.corbet.ch/corbet-design/cln-cds>.

@@ -1,0 +1,64 @@
+# What counts when no entry, no style and no word sets a field. An entry changes any of it.
+contract = 1
+
+[ui]
+navigation = "none"
+grouping = "whitespace"
+density = "comfortable"
+input-mode = "pointer-and-keyboard"
+destructive-guard = "confirm-dialog"
+shortcut-hints = ["inline"]
+focus-indicator = "outline-ring"
+appearance = "fixed"
+reduced-motion = "essential-only"
+
+# What demos want of other categories, instead of what is usual there.
+
+# A window lies on a calm desk: warm paper around it, a dark terminal in it.
+[look]
+ground = "#d9d5cc"
+surface = "#d0cbc0"
+surface-alt = "#1e2127"
+ink = "#1c1b19"
+ink-muted = "#57534e"
+accent = "#e8a317"
+accent-ink = "#1c1b19"
+border = "#a8a29e"
+palette = ["#2b303b", "#e06c75", "#98c379", "#e5c07b", "#61afef", "#c678dd", "#56b6c2", "#d7dae0", "#7f8794", "#f08a92", "#b0d98f", "#f2d59b", "#86c3f7", "#d99ae8", "#7ed0da", "#ffffff"]
+info = "#0284c7"
+success = "#15803d"
+danger = "#b91c1c"
+display-face = ["DejaVu Sans", "Liberation Sans", "sans-serif"]
+body-face = ["DejaVu Sans", "Liberation Sans", "sans-serif"]
+mono-face = ["DejaVu Sans Mono", "Liberation Mono", "monospace"]
+line-height = 1.25
+radius = 6
+elevation = "soft-shadow"
+shadow = "6px 14px 34px rgba(30, 25, 15, 0.28)"
+
+# The camera follows the hand, slowly enough to be followed.
+[motion]
+move-duration = [700, 900]
+easing = "ease-in-out"
+path = ["arc"]
+stagger = 0
+audio-sync = "hard-sync"
+camera-move = ["pan", "zoom"]
+
+[journey]
+progress-cue = "none"
+
+[page]
+text-alignment = "centre"
+
+[sound]
+attack = "immediate"
+release = "ring-out"
+stereo-width = "wide"
+dynamics = "controlled"
+
+# Only what differs on a dark ground: the desk is dark, the terminal on it a shade darker.
+[dark.look]
+surface-alt = "#0b1120"
+ink = "#f1f5f9"
+border = "#334155"
